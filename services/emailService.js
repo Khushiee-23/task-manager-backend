@@ -56,7 +56,7 @@ class EmailService {
             <p><strong>Status:</strong> ${task.status.replace('-', ' ').toUpperCase()}</p>
             ${task.dueDate ? `<p><strong>Due Date:</strong> ${new Date(task.dueDate).toLocaleDateString()}</p>` : ''}
           </div>
-          <p>View your tasks at <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}">Task Manager</a></p>
+          <p>View your tasks at <a href="${process.env.FRONTEND_URL || 'https://task-manager-frontend1-jw39.onrender.com'}">Task Manager</a></p>
         </div>
       `,
     };
@@ -89,7 +89,7 @@ class EmailService {
             <p><strong>Priority:</strong> ${task.priority.toUpperCase()}</p>
           </div>
           <p>Don't forget to complete this task!</p>
-          <p><a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">View Task</a></p>
+          <p><a href="${process.env.FRONTEND_URL || 'https://task-manager-frontend1-jw39.onrender.com'}" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">View Task</a></p>
         </div>
       `,
     };
@@ -166,7 +166,7 @@ class EmailService {
           ` : ''}
           
           <p>Total Active Tasks: ${tasks.filter(t => t.status !== 'completed').length}</p>
-          <p><a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Manage Tasks</a></p>
+          <p><a href="${process.env.FRONTEND_URL || 'https://task-manager-frontend1-jw39.onrender.com'}" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Manage Tasks</a></p>
         </div>
       `,
     };
