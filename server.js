@@ -11,13 +11,10 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
-// Connect to MongoDB
-connectDB();
-
 // Passport config
 require('./config/passport')(passport);
 
-// ✅ CORS (IMPORTANT for Render)
+// CORS
 app.use(cors({
     origin: process.env.FRONTEND_URL || '*',
     credentials: true
@@ -34,7 +31,7 @@ app.use(passport.initialize());
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 
-// ✅ Root route (for testing Render)
+// Root route
 app.get('/', (req, res) => {
     res.send('🚀 API is running...');
 });
@@ -47,9 +44,14 @@ app.get('/api/health', (req, res) => {
 // Error handler
 app.use(errorHandler);
 
-// Start server
+// ✅ Connect DB first, THEN start server
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`✅ Server running on port ${PORT}`);
+connectDB().then(() => {
+    app.listen(PORT, () => {
+        console.log(`✅ Server running on port ${PORT}`);
+    });
+}).catch((err) => {
+    console.error('❌ DB connection failed:', err);
+    process.exit(1);
 });
